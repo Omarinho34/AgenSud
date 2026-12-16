@@ -10,7 +10,7 @@ Projet Ydays 2026-2027, Ynov Montpellier.
 | Dossier | Contenu | État |
 | --- | --- | --- |
 | `app/` | Application mobile : Expo, React Native, TypeScript | Initialisé |
-| `api/` | API : Symfony 7.4, API Platform, MySQL | À créer (voir plus bas) |
+| `api/` | API : Symfony 7.4, API Platform, Doctrine | Initialisé |
 | `compose.yaml` | Base MySQL pour le développement | Prêt |
 
 ## Prérequis
@@ -30,24 +30,6 @@ npx expo start
 
 Scanner ensuite le QR code avec Expo Go, sur le même Wi-Fi que l'ordinateur.
 
-## Créer l'API (une seule fois)
-
-Depuis la racine du dépôt :
-
-```bash
-composer create-project symfony/skeleton:"7.4.*" api
-cd api
-composer config --json extra.symfony.docker false
-composer require api
-composer require --dev symfony/maker-bundle
-```
-
-Créer ensuite le fichier `api/.env.local`, qui n'est jamais envoyé sur GitHub :
-
-```dotenv
-DATABASE_URL="mysql://agensud:agensud@127.0.0.1:3306/agensud?serverVersion=8.4.0&charset=utf8mb4"
-```
-
 ## Lancer l'API
 
 Depuis la racine du dépôt :
@@ -60,3 +42,6 @@ symfony serve
 ```
 
 La documentation de l'API s'affiche sur `http://localhost:8000/api`.
+
+La connexion à la base locale est déjà réglée dans `api/.env`. Pour la changer sur un poste,
+créer `api/.env.local`, qui n'est jamais envoyé sur GitHub.
