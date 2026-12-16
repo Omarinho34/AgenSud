@@ -1,0 +1,8 @@
+# Secrets et réglages locaux
+.env.local
+.env.*.local
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
